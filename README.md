@@ -18,12 +18,12 @@ ref) **[GAZEBO](https://gazebosim.org/home)**
 
 ```mermaid
 flowchart LR
-    Cam[Monocular Cam<br/>드론 / 차량 / 사람] -->|실시간 영상 스트림| Net[통신]
-    Net --> GST{{GStreamer Pipeline}}
-    GST --> SLAM[SLAM / Odometry]
-    GPS[GPS] --> Sync
-    SLAM --> Sync[시점 동기화]
-    Sync --> Map[실시간 3D Map]
+    Cam["Monocular Cam (드론 / 차량 / 사람)"] -->|"실시간 영상 스트림"| Net["통신"]
+    Net --> GST["GStreamer Pipeline"]
+    GST --> SLAM["SLAM / Odometry"]
+    GPS["GPS"] --> Sync["시점 동기화"]
+    SLAM --> Sync
+    Sync --> Map["실시간 3D Map"]
 ```
 
 Monocular 카메라 환경에서, 드론·자동차 같은 mobile 플랫폼이나 사람이
@@ -44,11 +44,11 @@ Monocular 카메라 환경에서, 드론·자동차 같은 mobile 플랫폼이�
 
 ```mermaid
 flowchart LR
-    File[저장된 영상 파일] --> GST{{GStreamer Pipeline}}
-    GST --> SLAM[SLAM / Odometry]
-    GPS[기록된 GPS] --> Sync
-    SLAM --> Sync[시점 동기화]
-    Sync --> Map[3D Map]
+    File["저장된 영상 파일"] --> GST["GStreamer Pipeline"]
+    GST --> SLAM["SLAM / Odometry"]
+    GPS["기록된 GPS"] --> Sync["시점 동기화"]
+    SLAM --> Sync
+    Sync --> Map["3D Map"]
 ```
 
 1번과 동일한 파이프라인을 **이미 촬영된 영상**에 대해 수행하는 버전입니다.
